@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech.Care - Patient Dashboard</title>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/icons.css">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <header class="header">
+            <div class="logo">
+                <img src="" data-src="https://fedskillstest.coalitiontechnologies.workers.dev/assets/TestLogo.svg"
+                    alt="TechCare Logo" height="48">
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-item body-emphasized-14pt">
+                    <span class="icon icon-home"></span>
+                    Overview
+                </a>
+                <a href="#" class="nav-item active body-emphasized-14pt">
+                    <span class="icon icon-patients"></span>
+                    Patients
+                </a>
+                <a href="#" class="nav-item body-emphasized-14pt">
+                    <span class="icon icon-schedule"></span>
+                    Schedule
+                </a>
+                <a href="#" class="nav-item body-emphasized-14pt">
+                    <span class="icon icon-chat"></span>
+                    Messages
+                </a>
+                <a href="#" class="nav-item body-emphasized-14pt">
+                    <span class="icon icon-credit"></span>
+                    Transactions
+                </a>
+            </nav>
+            <div class="user-doctor">
+                <img src="https://fedskillstest.coalitiontechnologies.workers.dev/assets/doctor.png" alt="Doctor"
+                    height="44" style="border-radius: 50%;">
+                <div class="doctor-info">
+                    <p class="body-emphasized-14pt">Dr. Jose Simmons</p>
+                    <p class="body-secondary-info-14pt">General Practitioner</p>
+                </div>
+                <div
+                    style="display: flex; gap: 12px; margin-left: 20px; border-left: 1px solid #F6F7F8; padding-left: 12px;">
+                    <span class="icon icon-settings" style="cursor: pointer;"></span>
+                    <span class="icon icon-more" style="cursor: pointer;"></span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-container">
+            <!-- Left Sidebar -->
+            <aside class="card sidebar">
+                <div class="sidebar-header">
+                    <h2 class="card-title-24pt">Patients</h2>
+                    <span class="icon icon-search" style="cursor: pointer;"></span>
+                </div>
+                <div id="patient-list" class="patient-list">
+                    <!-- Dynamic rendering -->
+                </div>
+            </aside>
+
+            <!-- Center Content -->
+            <main class="content-center">
+                <div class="card diagnosis-history">
+                    <h2 class="card-title-24pt" style="margin-bottom: 20px;">Diagnosis History</h2>
+                    <div class="chart-section">
+                        <div class="chart-main">
+                            <div class="chart-header">
+                                <h3 class="inner-card-title-18pt">Blood Pressure</h3>
+                                <p class="body-regular-14" style="cursor: pointer;">Last 6 months ▼</p>
+                            </div>
+                            <div style="height: 150px; margin-top: 10px;">
+                                <canvas id="bp-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-stats">
+                            <div class="stat-item">
+                                <div class="stat-label body-emphasized-14pt">
+                                    <div class="dot" style="background: var(--systolic);"></div>
+                                    Systolic
+                                </div>
+                                <div id="systolic-value" class="stat-value card-title-24pt">--</div>
+                                <div id="systolic-trend" class="stat-trend body-regular-14">
+                                    <span>--</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label body-emphasized-14pt">
+                                    <div class="dot" style="background: var(--diastolic);"></div>
+                                    Diastolic
+                                </div>
+                                <div id="diastolic-value" class="stat-value card-title-24pt">--</div>
+                                <div id="diastolic-trend" class="stat-trend body-regular-14">
+                                    <span>--</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metrics-row">
+                        <div class="metric-card respiratory">
+                            <span class="icon icon-xl icon-lungs"></span>
+                            <p class="metric-title body-regular-14" style="font-weight: 500;">Respiratory Rate</p>
+                            <p id="respiratory-value" class="metric-value card-title-24pt" style="font-size: 30px;">--
+                                bpm</p>
+                            <p id="respiratory-status" class="metric-status body-regular-14" style="margin-top: 5px;">--
+                            </p>
+                        </div>
+                        <div class="metric-card temperature">
+                            <span class="icon icon-xl icon-temp"></span>
+                            <p class="metric-title body-regular-14" style="font-weight: 500;">Temperature</p>
+                            <p id="temperature-value" class="metric-value card-title-24pt" style="font-size: 30px;">--
+                                °F</p>
+                            <p id="temperature-status" class="metric-status body-regular-14" style="margin-top: 5px;">--
+                            </p>
+                        </div>
+                        <div class="metric-card heart-rate">
+                            <span class="icon icon-xl icon-heart"></span>
+                            <p class="metric-title body-regular-14" style="font-weight: 500;">Heart Rate</p>
+                            <p id="heart-rate-value" class="metric-value card-title-24pt" style="font-size: 30px;">--
+                                bpm</p>
+                            <p id="heart-rate-status" class="metric-status body-regular-14" style="margin-top: 5px;">--
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card diagnostic-list">
+                    <h2 class="card-title-24pt" style="margin-bottom: 20px;">Diagnostic List</h2>
+                    <div class="diagnostic-list-wrapper">
+                        <table class="diagnostic-table">
+                            <thead class="body-emphasized-14pt">
+                                <tr>
+                                    <th>Problem/Diagnosis</th>
+                                    <th>Description</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="diagnostic-tbody">
+                                <!-- Dynamic rendering -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Right Sidebar -->
+            <aside class="content-right">
+                <div class="card profile-info">
+                    <img id="profile-pic" class="profile-pic-large" src="" alt="Jessica Taylor">
+                    <h2 id="profile-name" class="card-title-24pt" style="margin-bottom: 20px;">--</h2>
+
+                    <div class="profile-details-list">
+                        <div class="detail-item">
+                            <div class="detail-icon"><span class="icon icon-birth"></span></div>
+                            <div class="detail-text">
+                                <p class="body-secondary-info-14pt" style="font-size: 14px;">Date of Birth</p>
+                                <p id="profile-dob" class="body-emphasized-14pt">--</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon"><span class="icon icon-female"></span></div>
+                            <div class="detail-text">
+                                <p class="body-secondary-info-14pt" style="font-size: 14px;">Gender</p>
+                                <p id="profile-gender" class="body-emphasized-14pt">--</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon"><span class="icon icon-phone"></span></div>
+                            <div class="detail-text">
+                                <p class="body-secondary-info-14pt" style="font-size: 14px;">Contact Info.</p>
+                                <p id="profile-phone" class="body-emphasized-14pt">--</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon"><span class="icon icon-phone"></span></div>
+                            <div class="detail-text">
+                                <p class="body-secondary-info-14pt" style="font-size: 14px;">Emergency Contact</p>
+                                <p id="profile-emergency" class="body-emphasized-14pt">--</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon"><span class="icon icon-insurance"></span></div>
+                            <div class="detail-text">
+                                <p class="body-secondary-info-14pt" style="font-size: 14px;">Insurance Provider</p>
+                                <p id="profile-insurance" class="body-emphasized-14pt">--</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-show-info body-emphasized-14pt"
+                        style="margin-top: 40px; width: 100%; border: none; cursor: pointer; background: var(--primary); padding: 13px; border-radius: 41px;">
+                        Show All Information
+                    </button>
+                </div>
+
+                <div class="card lab-results">
+                    <h2 class="card-title-24pt" style="margin-bottom: 20px;">Lab Results</h2>
+                    <div id="lab-list" class="lab-list body-regular-14">
+                        <!-- Dynamic rendering -->
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
